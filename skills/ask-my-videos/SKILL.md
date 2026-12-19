@@ -11,12 +11,13 @@ Answer the person's question from their Wordsify library: the YouTube and TikTok
 
 - **A topic, or something that was said** ("what did that video say about sleep?"): call Wordsify's `search_library` with the person's words as `query`, and the topic in 1 to 3 words as `topic`. Add `platform`, `saved_after` or `saved_before` only when the person names a platform or a time.
 - **What they saved, recently or on a date** ("what did I save this week?", "the TikTok I saved yesterday"): call `list_transcripts`, with `saved_after` and `saved_before` as ISO 8601 dates for the period. Use `title_contains` only for words the person says are in the title.
-- **A YouTube or TikTok link, with a question about that video**: call `save_video` with the link. It saves the video to the person's library, or finds it there, and returns its `id`. If it answers that the video is still saving, say so in a few words; when the person asks again, call `save_video` with the same link, which answers at once.
+- **A YouTube or TikTok link, with a question about that video**: call `save_video` with the link. It saves the video to the person's library, or finds it there, and returns its `id` and its transcript (`text`, timestamped). If it answers that the video is still saving, say so in a few words; when the person asks again, call `save_video` with the same link, which answers at once.
 
 If several videos could be the one the person means and it changes the answer, ask which.
 
 ## Read
 
+- A video from `save_video` came with its transcript: don't read it again. When its `nextOffset` isn't null and the answer needs the rest, call `get_transcript` with its `id`, `format: timestamped` and `offset` set to that `nextOffset`.
 - A passage from `search_library` is short. When the answer needs more, read the video's transcript with `get_transcript` and its `id`. Long transcripts come in pages: call again with `offset` set to `nextOffset` until `nextOffset` is null.
 - `outputs` lists what's already saved with a video (a summary, notes, a translation…). When one answers the question, read it with `get_saved_outputs`.
 

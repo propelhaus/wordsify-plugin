@@ -10,7 +10,7 @@ A post, a thread, a newsletter or a script breakdown from one video in the perso
 ## 1. Find the video
 
 - **Named or described** ("the podcast I saved yesterday", "my last TikTok"): call Wordsify's `list_transcripts` (newest first; `saved_after` for a date), or `search_library` for a topic. If more than one video fits and the person didn't say which, ask.
-- **A YouTube or TikTok link**: call `save_video` with the link and use the `id` it returns. If it answers that the video is still saving, say so; when the person asks again, call `save_video` with the same link, which answers at once.
+- **A YouTube or TikTok link**: call `save_video` with the link. It returns the video's `id` and its transcript (`text`, timestamped), so there's no need to read it again. If it answers that the video is still saving, say so; when the person asks again, call `save_video` with the same link, which answers at once.
 
 ## 2. Pick the format
 
@@ -18,7 +18,7 @@ What the person asked for, from the formats below. For "a post" with no place na
 
 ## 3. Read the whole transcript
 
-Call `get_transcript` with the video's `id` and the transcript `format` given below for what you'll write (a script breakdown reads the timestamped one, for its times), then again with `offset` set to `nextOffset` until `nextOffset` is null. Write from the whole transcript, never from a search passage.
+A video from `save_video` came with its transcript: when its `nextOffset` isn't null, call `get_transcript` with its `id`, `format: timestamped` and `offset` set to that `nextOffset`, and so on until `nextOffset` is null. Any other video: call `get_transcript` with the video's `id` and the transcript `format` given below for what you'll write (a script breakdown reads the timestamped one, for its times), then again with `offset` set to `nextOffset` until `nextOffset` is null. Write from the whole transcript, never from a search passage.
 
 ## 4. Write it in the app's format
 

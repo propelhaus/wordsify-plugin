@@ -10,11 +10,11 @@ Lecture notes and flashcards from one video in the person's Wordsify library, wr
 ## 1. Find the video
 
 - **Named or described** ("the last lecture I saved", "the biology one"): call Wordsify's `list_transcripts` (newest first; `saved_after` for a date), or `search_library` for a topic. If more than one video fits and the person didn't say which, ask.
-- **A YouTube or TikTok link**: call `save_video` with the link and use the `id` it returns. If it answers that the video is still saving, say so; when the person asks again, call `save_video` with the same link, which answers at once.
+- **A YouTube or TikTok link**: call `save_video` with the link. It returns the video's `id` and its transcript (`text`, timestamped), so there's no need to read it again. If it answers that the video is still saving, say so; when the person asks again, call `save_video` with the same link, which answers at once.
 
 ## 2. Read the whole transcript
 
-Call `get_transcript` with the video's `id` and the `format` given below, then again with `offset` set to `nextOffset` until `nextOffset` is null. Write from the whole transcript, never from a search passage.
+A video from `save_video` came with its transcript: when its `nextOffset` isn't null, call `get_transcript` with its `id`, `format: timestamped` and `offset` set to that `nextOffset`, and so on until `nextOffset` is null. Any other video: call `get_transcript` with the video's `id` and the `format` given below, then again with `offset` set to `nextOffset` until `nextOffset` is null. Write from the whole transcript, never from a search passage.
 
 ## 3. Write it in the app's format
 

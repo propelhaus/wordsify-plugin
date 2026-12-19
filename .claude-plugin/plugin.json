@@ -20,7 +20,7 @@
     "repurpose",
     "research"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://wordsify.io/docs/chatgpt-claude",
   "supportUrl": "https://wordsify.io/support",
   "privacyPolicyUrl": "https://wordsify.io/privacy",
